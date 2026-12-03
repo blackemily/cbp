@@ -1,1 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Your Business Package | CBP</title><link rel="stylesheet" href="styles.css"><script src="stripe-config.js"></script></head><body><header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img src="assets/cbp-logo.png" alt="Custom Business Publishing"></a><nav class="nav-links"><a href="business-packages.html">Business Opportunities</a><a href="demos/apartment-cleaning/index.html">View Demo</a></nav></div></header><section class="page-hero"><div class="container"><div class="eyebrow">Start your business package</div><h1>Choose Your Business Package</h1><p>Select the business you want to start. Then choose the package that fits your needs. Each package includes business-specific startup training and a complete customer-facing website.</p></div></section><main class="section"><div class="container" style="max-width:760px"><label for="business"><strong>Which business are you interested in starting?</strong></label><select id="business" style="width:100%;padding:14px;margin:8px 0 24px"><option value="">Choose a business</option><option value="Apartment Cleaning">Apartment Cleaning</option><option value="TV Installation">TV Installation</option><option value="Mobile Car Detailing">Mobile Car Detailing</option><option value="Lawn Care">Lawn Care</option><option value="Pressure Washing">Pressure Washing</option><option value="Handyman Services">Handyman Services</option><option value="Carpet Cleaning">Carpet Cleaning</option><option value="Small Engine Repair">Small Engine Repair</option><option value="Medical Transportation">Medical Transportation</option><option value="Appliance Installation">Appliance Installation</option><option value="Residential Painting">Residential Painting</option><option value="Window Cleaning">Window Cleaning</option><option value="Junk Removal">Junk Removal</option><option value="Furniture Assembly">Furniture Assembly</option><option value="Pool Cleaning">Pool Cleaning</option><option value="Gutter Cleaning">Gutter Cleaning</option><option value="Moving Services">Moving Services</option><option value="Pet Waste Removal">Pet Waste Removal</option><option value="Garage Organization">Garage Organization</option><option value="Home Organization">Home Organization</option><option value="Other">Other business — request review</option></select><div id="otherBusinessPanel" class="callout" style="display:none;margin-top:0"><h2>Request a different business</h2><p>Tell CBP what business you have in mind. CBP will review the request and confirm whether it can prepare the package. Please do not purchase until CBP confirms that the requested business can be supported.</p><label for="otherBusiness"><strong>Business you would like CBP to prepare</strong></label><input id="otherBusiness" type="text" maxlength="120" placeholder="Enter the business type" style="width:100%;padding:14px;margin:8px 0 12px"><button type="button" class="btn" onclick="copyBusinessRequest()">Copy business request</button><p id="requestStatus" role="status" class="small"></p><p class="small">After copying the request, visit <a href="https://custombusinesspublishing.com/">Custom Business Publishing</a> and send the details through CBP’s contact channel. Wait for confirmation before placing an order.</p></div><div id="packageOptions"><div class="callout"><h2>$99 · Complete business package</h2><p>Business-specific 20-lesson startup training and a complete customer-facing website, delivered as a ZIP file.</p><button class="btn" onclick="checkout('packageOnlyUrl')">Continue to $99 checkout</button></div><div class="callout" style="margin-top:18px"><h2>$124 · Package plus installation</h2><p>Everything in the $99 package, plus straightforward upload and installation on a compatible hosting account.</p><button class="btn" onclick="checkout('packageWithInstallationUrl')">Continue to $124 checkout</button></div></div><p id="warning" role="alert" style="color:#9b1c1c"></p><p class="small">Before purchasing, review the <a href="delivery-policy.html">Delivery &amp; Refund Policy</a> and <a href="terms.html">Terms of Service</a>. The installation option requires a registered domain name and compatible active hosting account that you already own.</p></div></main><script>const params=new URLSearchParams(location.search);const sel=document.getElementById('business');const requestedBusiness=params.get('business');if(requestedBusiness&&[...sel.options].some(option=>option.value===requestedBusiness)){sel.value=requestedBusiness;}const otherPanel=document.getElementById('otherBusinessPanel');const packageOptions=document.getElementById('packageOptions');function updateBusinessChoice(){const isOther=sel.value==='Other';otherPanel.style.display=isOther?'block':'none';packageOptions.style.display=isOther?'none':'block';document.getElementById('warning').textContent='';}sel.addEventListener('change',updateBusinessChoice);updateBusinessChoice();async function copyBusinessRequest(){const business=document.getElementById('otherBusiness').value.trim();const status=document.getElementById('requestStatus');if(!business){status.textContent='Please enter the business type first.';return;}const request='CBP business package request: '+business+'\nPlease confirm whether CBP can prepare a package for this business before I place an order.';try{await navigator.clipboard.writeText(request);status.textContent='Request copied. Visit CBP and send these details through its contact channel.';}catch(e){status.textContent='Copy was not available in this browser. Please copy the business name above and contact CBP.';}}function checkout(k){const b=sel.value;if(!b){document.getElementById('warning').textContent='Please select a business before continuing.';return;}const configuredUrl=window.CBP_CONFIG&&window.CBP_CONFIG[k];if(!configuredUrl){document.getElementById('warning').textContent='Checkout link is not configured. Please contact CBP.';return;}const target=new URL(configuredUrl);const slug=b.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');target.searchParams.set('client_reference_id','CBP-'+slug+'-'+Date.now());location.href=target.toString();}</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Your Business Package | CBP</title><link rel="stylesheet" href="styles.css"><script src="stripe-config.js"></script></head><body><header class="site-header"><div class="container nav"><a class="brand" href="index.html"><img src="assets/cbp-logo.png" alt="Custom Business Publishing"></a><nav class="nav-links"><a href="business-packages.html">Business Opportunities</a><a href="demos/apartment-cleaning/index.html">View Demo</a></nav></div></header><section class="page-hero"><div class="container"><div class="eyebrow">Start your business package</div><h1>Choose Your Business Package</h1><p>Select the business you want to start. Then choose the package that fits your needs. Each package includes business-specific startup training and a complete customer-facing website.</p></div></section><main class="section"><div class="container" style="max-width:760px"><form id="orderForm" class="callout" style="margin-top:0">
+<label for="customerName"><strong>Your name</strong></label>
+<input id="customerName" name="customer_name" type="text" autocomplete="name" required maxlength="120" placeholder="Full name" style="width:100%;padding:14px;margin:8px 0 18px">
+<label for="customerEmail"><strong>Email address</strong></label>
+<input id="customerEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com" style="width:100%;padding:14px;margin:8px 0 18px">
+<label for="business"><strong>Which business are you interested in starting?</strong></label>
+<select id="business" name="selected_business" required style="width:100%;padding:14px;margin:8px 0 18px">
+<option value="">Choose a business</option>
+<option>Apartment Cleaning</option><option>TV Installation</option><option>Mobile Car Detailing</option><option>Lawn Care</option><option>Pressure Washing</option><option>Handyman Services</option><option>Carpet Cleaning</option><option>Small Engine Repair</option><option>Medical Transportation</option><option>Appliance Installation</option><option>Residential Painting</option><option>Window Cleaning</option><option>Junk Removal</option><option>Furniture Assembly</option><option>Pool Cleaning</option><option>Gutter Cleaning</option><option>Moving Services</option><option>Pet Waste Removal</option><option>Garage Organization</option><option>Home Organization</option><option value="Other">Other business — request review</option>
+</select>
+<div id="otherBusinessPanel" style="display:none;margin:0 0 18px">
+<label for="otherBusiness"><strong>Business you would like CBP to prepare</strong></label>
+<input id="otherBusiness" name="other_business_request" type="text" maxlength="120" placeholder="Enter the business type" style="width:100%;padding:14px;margin:8px 0 12px">
+<p class="small">CBP will review the request and confirm whether it can prepare the package. No payment is taken for a request to support a different business.</p>
+</div>
+<div id="packageChoice">
+<label for="package"><strong>Choose your package</strong></label>
+<select id="package" name="package_choice" required style="width:100%;padding:14px;margin:8px 0 18px">
+<option value="">Choose a package</option>
+<option value="99">$99 — Complete business package</option>
+<option value="124">$124 — Package plus installation</option>
+</select>
+<p class="small">$99 includes business-specific startup training and a complete customer-facing website delivered as a ZIP file. The $124 option adds installation on compatible hosting that you already own.</p>
+</div>
+<button id="submitOrder" class="btn" type="submit">Send details and continue</button>
+<p id="orderStatus" role="status" aria-live="polite" class="small"></p>
+<p class="small">Your details will be sent to CBP by its email-form provider. Payment is processed separately by Stripe. Submitting this form does not itself confirm payment or place a paid order.</p>
+</form>
+<p class="small">Before purchasing, review the <a href="delivery-policy.html">Delivery &amp; Refund Policy</a> and <a href="terms.html">Terms of Service</a>. The installation option requires a registered domain name and compatible active hosting account that you already own.</p></main><script>
+const orderForm=document.getElementById('orderForm');
+const businessSelect=document.getElementById('business');
+const otherPanel=document.getElementById('otherBusinessPanel');
+const packageChoice=document.getElementById('packageChoice');
+const packageSelect=document.getElementById('package');
+const statusEl=document.getElementById('orderStatus');
+const submitButton=document.getElementById('submitOrder');
+const params=new URLSearchParams(location.search);
+const requestedBusiness=params.get('business');
+if(requestedBusiness&&[...businessSelect.options].some(option=>option.value===requestedBusiness||option.text===requestedBusiness)){businessSelect.value=requestedBusiness;}
+function updateBusinessChoice(){
+ const isOther=businessSelect.value==='Other';
+ otherPanel.style.display=isOther?'block':'none';
+ packageChoice.style.display=isOther?'none':'block';
+ packageSelect.required=!isOther;
+ document.getElementById('otherBusiness').required=isOther;
+ statusEl.textContent='';
+}
+businessSelect.addEventListener('change',updateBusinessChoice);
+updateBusinessChoice();
+orderForm.addEventListener('submit',async function(event){
+ event.preventDefault();
+ statusEl.textContent='';
+ const isOther=businessSelect.value==='Other';
+ const business=isOther?document.getElementById('otherBusiness').value.trim():businessSelect.value;
+ if(!business){statusEl.textContent='Please select or enter a business.';return;}
+ if(isOther&&!business){statusEl.textContent='Please enter the business you want CBP to review.';return;}
+ const packageValue=isOther?'Business request — no payment requested':packageSelect.value==='99'?'$99 complete business package':'$124 package plus installation';
+ if(!isOther&&!packageSelect.value){statusEl.textContent='Please choose the $99 or $124 package.';return;}
+ const payload={
+  _subject:isOther?'CBP request for an unlisted business':'CBP package order details — '+packageValue,
+  customer_name:document.getElementById('customerName').value.trim(),
+  email:document.getElementById('customerEmail').value.trim(),
+  selected_business:business,
+  package_choice:packageValue,
+  order_status:isOther?'Business support request — awaiting CBP review':'Checkout not yet confirmed — payment must be verified in Stripe',
+  source_page:location.href
+ };
+ if(!payload.customer_name||!payload.email){statusEl.textContent='Please enter your name and email address.';return;}
+ submitButton.disabled=true;
+ submitButton.textContent='Sending details…';
+ try{
+  const response=await fetch('https://formsubmit.co/ajax/info@custombusinesspublishing.com',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(String(result.success)!=='true') throw new Error(result.message||'The form service did not accept the submission.');
+  if(isOther){
+   statusEl.textContent='Your business request has been sent to CBP. Please wait for a reply before purchasing.';
+   orderForm.reset();updateBusinessChoice();
+  }else{
+   statusEl.textContent='Your details were sent to CBP. Redirecting to secure Stripe checkout…';
+   const key=packageSelect.value==='99'?'packageOnlyUrl':'packageWithInstallationUrl';
+   const configuredUrl=window.CBP_CONFIG&&window.CBP_CONFIG[key];
+   if(!configuredUrl) throw new Error('Your details were sent, but the checkout link is not configured. Please contact CBP.');
+   const target=new URL(configuredUrl);
+   const slug=business.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   target.searchParams.set('client_reference_id','CBP-'+slug+'-'+Date.now());
+   location.href=target.toString();
+  }
+ }catch(error){
+  statusEl.textContent='We could not confirm that your details were sent. Please try again. '+error.message;
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent='Send details and continue';
+ }
+});
+</script></body></html>
