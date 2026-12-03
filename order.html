@@ -77,8 +77,8 @@ orderForm.addEventListener('submit',async function(event){
   const result=await response.json();
   if(String(result.success)!=='true') throw new Error(result.message||'The form service did not accept the submission.');
   if(isOther){
-   statusEl.textContent='Your business request has been sent to CBP. Please wait for a reply before purchasing.';
    orderForm.reset();updateBusinessChoice();
+   statusEl.textContent='Your business request has been sent to CBP. Please wait for a reply before purchasing.';
   }else{
    statusEl.textContent='Your details were sent to CBP. Redirecting to secure Stripe checkout…';
    const key=packageSelect.value==='99'?'packageOnlyUrl':'packageWithInstallationUrl';
