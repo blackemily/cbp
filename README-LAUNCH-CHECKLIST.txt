@@ -1,14 +1,15 @@
 CBP LAUNCH WEBSITE PACKAGE
 
-Upload the contents of the CBP-Website folder into your Namecheap cPanel public_html directory (back up existing files first).
+CBP's public website is hosted through GitHub Pages. Do not use these instructions to deploy the CBP site to Namecheap cPanel. For a customer's purchased website installation, use the customer's compatible hosting account and follow the installation scope in delivery-policy.html.
 
 Includes: main CBP website, free 12-lesson course, 20 individual business opportunity sales pages, a 20-business catalog with curriculum previews, order page, Stripe payment URLs, and the apartment-turnover cleaning demo (customer-facing business website plus complete training site and PDF).
 
 IMPORTANT CHECKS BEFORE TAKING LIVE ORDERS:
-1. Confirm in your Stripe Dashboard that the first supplied payment link is the $99 package and the second is the $124 package with installation. The Stripe checkout pages could not be independently fetched for verification here.
-2. Configure Stripe to collect the selected business as required order information (custom field or equivalent). The order page retains the selected business locally but a normal Stripe payment link does not automatically transmit that selection unless configured to collect it. Do not accept orders until this is tested end-to-end.
-3. Test both payment links in Stripe test mode / an approved test process, verify receipts and notifications, and confirm the return flow.
-4. Review delivery policy, refund terms, contact information, and installation scope.
+1. Confirm in the Stripe Dashboard that packageOnlyUrl is the $99 package and packageWithInstallationUrl is the $124 package with installation. The URLs are stored in stripe-config.js.
+2. The order page passes a client_reference_id containing the selected business to the Stripe Payment Link. Verify in Stripe test mode that the reference is recorded on the Checkout Session/payment record and is usable to identify the selected business. Do not accept orders until this is tested end-to-end.
+3. Test both payment links in Stripe test mode or an approved test process. Verify the amounts, receipts, notifications, selected-business reference, and return flow.
+4. Review the delivery/refund policy, customer-facing order wording, contact information, and installation scope. Confirm that the $124 option includes the $99 package plus $25 installation.
 5. The 20 curricula are prospect-facing planned lesson outlines. Each paid business-specific course is created after purchase; do not imply all 20 complete courses are already built.
+6. For installation orders, confirm that the customer already has a registered domain and compatible hosting, and obtain only the hosting access needed to upload the site. If credentials are emailed, ask the customer to use a temporary password and change it after installation.
 
 DEMO: demos/apartment-cleaning/index.html
