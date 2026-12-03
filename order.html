@@ -67,7 +67,8 @@ orderForm.addEventListener('submit',async function(event){
  };
  if(!payload.customer_name||!payload.email){statusEl.textContent='Please enter your name and email address.';return;}
  submitButton.disabled=true;
- submitButton.textContent='Sending details…';
+ submitButton.textContent='Sending — please wait…';
+ statusEl.textContent='Please allow up to one minute for your details to be sent. Do not refresh this page or close this window. When the submission is confirmed, you will be redirected to secure Stripe checkout.';
  try{
   const response=await fetch('https://formsubmit.co/ajax/info@custombusinesspublishing.com',{
    method:'POST',
