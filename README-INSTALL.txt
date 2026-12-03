@@ -15,7 +15,7 @@ CONTENTS
 - terms.html                 Draft terms
 - styles.css                 Shared responsive styling
 - stripe-config.js            Live Stripe Payment Link URLs
-- order.js                   Order form behavior
+- order.js                   Legacy script; current order.html uses its own checkout script
 - assets/cbp-logo.png        CBP logo
 
 NAMECHEAP CPANEL INSTALLATION
@@ -39,14 +39,14 @@ THE DEMONSTRATION BUSINESS IS NOT SELECTED
 publication-example.html is a neutral holding page. It does not invent a business example. Replace its content with the selected representative publication link or embedded sample when that decision is made.
 
 POLICIES
-The privacy notice, terms, and delivery/refund policy are drafts. Review and finalize them to match CBP's actual practices, applicable law, delivery timeframe, cancellation policy, customer file rights, and contact information before taking payment.
+The delivery/refund policy now states that completed digital packages are non-refundable after delivery, while allowing review and correction of missing or materially nonconforming deliverables. Review the policy and the separate terms/privacy pages against CBP's actual practices and applicable law before launch.
 
 DELIVERY PROMISE TO CUSTOMER
 The site describes the package as a business-specific online publication and training package delivered after purchase as a ZIP of complete website files. If a companion PDF is to be included in every order, make sure it is included in the production checklist and customer-facing package description.
 
 NOT INCLUDED / NOT CONFIGURED
 - Stripe Payment Link URLs are present in stripe-config.js; verify both in Stripe before launch.
-- - - No sample business has been selected.
+- No sample business has been selected.
 - No customer order database or automatic order notification backend is included. Stripe will record payment; CBP must use the Stripe dashboard and the client_reference_id to match orders unless an email/automation integration is added.
 
 FREE COURSE CONTENT
